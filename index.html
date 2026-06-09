@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>H P 1 SHOP</title>
+    <style>
+        body { background-color: #0d0d0d; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #00d4ff; border-bottom: 2px solid #00d4ff; display: inline-block; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .card { border: 1px solid #333; padding: 20px; border-radius: 15px; background: #1a1a1a; transition: 0.3s; }
+        .card:hover { border-color: #00d4ff; }
+        button { background: #00d4ff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .cart-section { margin-top: 50px; padding: 20px; border-top: 2px solid #333; }
+    </style>
+</head>
+<body>
+
+    <h1>H P 1 SHOP</h1>
+    
+    <div class="grid" id="products">
+        <div class="card"><h3>حزمة تهريب</h3><p>السعر: 7 ريال</p><button onclick="addToCart('حزمة تهريب', 7)">إضافة للسلة</button></div>
+        <div class="card"><h3>حزمة مرهمات</h3><p>السعر: 7 ريال</p><button onclick="addToCart('حزمة مرهمات', 7)">إضافة للسلة</button></div>
+        <div class="card"><h3>حزمة المواطنين VIP</h3><p>السعر: 5 ريال</p><button onclick="addToCart('حزمة المواطنين VIP', 5)">إضافة للسلة</button></div>
+        <div class="card"><h3>حزمة رئاسة المباحث العامة</h3><p>السعر: 10 ريال</p><button onclick="addToCart('حزمة رئاسة المباحث العامة', 10)">إضافة للسلة</button></div>
+        <div class="card"><h3>حزمة G O L D</h3><p>السعر: 10 ريال</p><button onclick="addToCart('حزمة G O L D', 10)">إضافة للسلة</button></div>
+        <div class="card"><h3>حزمة PLATINUM</h3><p>السعر: 15 ريال</p><button onclick="addToCart('حزمة PLATINUM', 15)">إضافة للسلة</button></div>
+        <div class="card"><h3>حزمة مكافحة مخدرات</h3><p>السعر: 12 ريال</p><button onclick="addToCart('حزمة مكافحة مخدرات', 12)">إضافة للسلة</button></div>
+    </div>
+
+    <div class="cart-section">
+        <h2>سلة المشتريات</h2>
+        <div id="cart-list">لا توجد عناصر</div>
+        <br>
+        <button id="checkout-btn" style="background: #28a745; color: white; display: none;" onclick="checkout()">إكمال الدفع</button>
+    </div>
+
+    <script>
+        let cart = [];
+        const webhookURL = "https://discord.com/api/webhooks/1514047929894047744/1c5hP7mQqPGYBYbvGnU8wRo_1WnCloIGKz8zDEwM_cGl6CRJ8myHTKhwUUlznJP3P_5C";
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+        }
+
+        function updateCart() {
+            const list = document.getElementById('cart-list');
+            const btn = document.getElementById('checkout-btn');
+            if (cart.length === 0) {
+                list.innerHTML = "لا توجد عناصر";
+                btn.style.display = "none";
+            } else {
+                list.innerHTML = cart.map(i => i.name + " (" + i.price + " ريال)").join("<br>");
+                btn.style.display = "inline-block";
+            }
+        }
+
+        function checkout() {
+            let user = prompt("الرجاء إدخال اسمك في ديسكورد:");
+            if (user) {
+                const payload = {
+                    content: `**طلب جديد في H P 1 SHOP**\nالمشتري: ${user}\nالطلبات: ${cart.map(i => i.name).join(", ")}\n\nيرجى فتح تيكت دعم فني لاستكمال إجراءات الدفع والتسليم.`
+                };
+                
+                fetch(webhookURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).then(() => {
+                    alert("تم إرسال الطلب! افتح تيكت في الديسكورد الآن ليتم تسليمك.");
+                    cart = [];
+                    updateCart();
+                });
+            }
+        }
+    </script>
+</body>
+</html>
